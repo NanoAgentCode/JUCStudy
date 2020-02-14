@@ -10,6 +10,9 @@
 # Mobile Tools for Java (J2ME)
 .mtj.tmp/
 
+# 过滤整个文件夹
+/target
+
 # Package Files #
 *.jar
 *.war
