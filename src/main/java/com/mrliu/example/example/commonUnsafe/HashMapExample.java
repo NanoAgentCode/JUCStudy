@@ -1,7 +1,7 @@
 package com.mrliu.example.example.commonUnsafe;
 
-import java.util.HashSet;
-import java.util.Set;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -17,7 +17,7 @@ public class HashMapExample {
 	
 	public static int clientTotal=5000;
 	public static int threadTotal=200;
-	public static Set<Integer>set=new HashSet<Integer>();
+	public static Map<Integer,Integer>map=new HashMap<Integer, Integer>();
 	
 	public static void main(String[] args) throws InterruptedException {
 		//1.定义线程池
@@ -44,12 +44,12 @@ public class HashMapExample {
 		}
 		countDownLatch.await();
 		executorService.shutdown();
-		logger.info("size:{}",set.size());
+		logger.info("size:{}",map.size());
 	}
 
 
 	private static void update(int i ) {
 		// TODO Auto-generated method stub
-		set.add(i);
+		map.put(i, i);
 	}
 }
